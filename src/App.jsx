@@ -1,5 +1,21 @@
 import { useState, useEffect, useRef } from 'react'
 
+// Reveal on scroll hook
+const useReveal = () => {
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible')
+        }
+      })
+    }, { threshold: 0.1 })
+    
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+}
+
 // SVG Components
 const MonaLisaSVG = ({ id = '' }) => (
   <svg viewBox="0 0 200 290" className="svg-frame">
@@ -173,6 +189,9 @@ function App() {
   
   const walkthroughRef = useRef(null)
   const timelineTrackRef = useRef(null)
+  
+  // Initialize reveal animations
+  useReveal()
 
   useEffect(() => {
     const handleScroll = () => {
